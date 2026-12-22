@@ -1,5 +1,6 @@
 import { Injectable, signal, WritableSignal, effect } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 export type Language = 'es' | 'en';
 
@@ -19,6 +20,13 @@ export class TranslationService {
 
   // Diccionario de traducciones
   private translations: Translations = {
+    // Accesibilidad
+    'a11y.skip': { es: 'Saltar al contenido', en: 'Skip to content' },
+    'a11y.menu': { es: 'Abrir menú', en: 'Open menu' },
+    'a11y.language': { es: 'Seleccionar idioma', en: 'Select language' },
+    'a11y.close': { es: 'Cerrar', en: 'Close' },
+    'a11y.profile': { es: 'Retrato de Isaac Salazar', en: 'Portrait of Isaac Salazar' },
+
     // Navbar
     'nav.home': { es: 'Inicio', en: 'Home' },
     'nav.projects': { es: 'Proyectos', en: 'Projects' },
@@ -39,6 +47,8 @@ export class TranslationService {
     },
     'home.view.projects': { es: 'Ver Proyectos', en: 'View Projects' },
     'home.contact.me': { es: 'Contactarme', en: 'Contact Me' },
+    'home.view.github': { es: 'Ver GitHub', en: 'View GitHub' },
+    'home.scroll': { es: 'Desplázate para explorar', en: 'Scroll to explore' },
     'home.years.study': { es: 'Años de estudio', en: 'Years of study' },
     'home.projects.done': { es: 'Proyectos realizados', en: 'Projects completed' },
     'home.technologies.mastered': { es: 'Tecnologías dominadas', en: 'Technologies mastered' },
@@ -50,6 +60,64 @@ export class TranslationService {
       es: 'Tecnologías con las que he trabajado en proyectos académicos y profesionales',
       en: 'Technologies I have worked with in academic and professional projects',
     },
+
+    // Home - Sobre mí
+    'about.eyebrow': { es: 'Sobre mí', en: 'About me' },
+    'about.title': {
+      es: 'Construyo software que resuelve problemas reales',
+      en: 'I build software that solves real problems',
+    },
+    'about.p1': {
+      es: 'Soy estudiante de Ingeniería del Software con experiencia construyendo aplicaciones full-stack de principio a fin: desde el diseño de la base de datos hasta la interfaz que usa la persona final.',
+      en: 'I am a Software Engineering student with experience building full-stack applications end to end: from database design to the interface the final user touches.',
+    },
+    'about.p2': {
+      es: 'Disfruto convertir procesos manuales en sistemas claros y rápidos, y usar los datos para tomar mejores decisiones.',
+      en: 'I enjoy turning manual processes into clear, fast systems, and using data to make better decisions.',
+    },
+    'about.location.label': { es: 'Ubicación', en: 'Location' },
+    'about.location.value': { es: 'Costa Rica', en: 'Costa Rica' },
+    'about.focus.label': { es: 'Enfoque', en: 'Focus' },
+    'about.focus.value': { es: 'Full-Stack & Datos', en: 'Full-Stack & Data' },
+    'about.status.label': { es: 'Estado', en: 'Status' },
+    'about.status.value': { es: 'Disponible', en: 'Available' },
+
+    // Home - Proceso
+    'process.eyebrow': { es: 'Cómo trabajo', en: 'How I work' },
+    'process.title': { es: 'De la idea al producto', en: 'From idea to product' },
+    'process.description': {
+      es: 'Un método simple y repetible para entregar valor rápido sin sacrificar calidad.',
+      en: 'A simple, repeatable method to ship value fast without sacrificing quality.',
+    },
+    'process.1.title': { es: 'Entender', en: 'Understand' },
+    'process.1.desc': {
+      es: 'Analizo el problema, los datos y a quién sirve antes de escribir una sola línea.',
+      en: 'I analyze the problem, the data and who it serves before writing a single line.',
+    },
+    'process.2.title': { es: 'Diseñar', en: 'Design' },
+    'process.2.desc': {
+      es: 'Defino arquitectura, modelo de datos y una interfaz clara y accesible.',
+      en: 'I define the architecture, the data model and a clear, accessible interface.',
+    },
+    'process.3.title': { es: 'Construir', en: 'Build' },
+    'process.3.desc': {
+      es: 'Desarrollo por incrementos, con código tipado, versionado y fácil de mantener.',
+      en: 'I develop in increments, with typed, versioned and maintainable code.',
+    },
+    'process.4.title': { es: 'Medir', en: 'Measure' },
+    'process.4.desc': {
+      es: 'Verifico resultados con datos y itero hasta que el sistema rinde de verdad.',
+      en: 'I verify results with data and iterate until the system actually performs.',
+    },
+
+    // Home - CTA
+    'cta.eyebrow': { es: 'Hablemos', en: "Let's talk" },
+    'cta.title': { es: '¿Listo para construir algo juntos?', en: 'Ready to build something together?' },
+    'cta.description': {
+      es: 'Cuéntame tu idea o el problema que necesitas resolver. Respondo en menos de 24 horas.',
+      en: 'Tell me your idea or the problem you need solved. I reply in less than 24 hours.',
+    },
+    'cta.button': { es: 'Iniciar conversación', en: 'Start a conversation' },
 
     // Projects
     'projects.title': { es: 'Portafolio', en: 'Portfolio' },
@@ -140,6 +208,16 @@ export class TranslationService {
       en: 'Tell me about your project, idea or opportunity...',
     },
 
+    // Footer
+    'footer.tagline': {
+      es: 'Diseñado y construido con Angular y Tailwind CSS.',
+      en: 'Designed and built with Angular and Tailwind CSS.',
+    },
+    'footer.navigation': { es: 'Navegación', en: 'Navigation' },
+    'footer.elsewhere': { es: 'Redes', en: 'Elsewhere' },
+    'footer.rights': { es: 'Todos los derechos reservados.', en: 'All rights reserved.' },
+    'footer.back': { es: 'Volver arriba', en: 'Back to top' },
+
     // Notifications
     'notification.success.title': { es: '¡Mensaje enviado! 🎉', en: 'Message sent! 🎉' },
     'notification.success.message': {
@@ -170,7 +248,7 @@ export class TranslationService {
     if (urlLang) {
       this.currentLang.set(urlLang);
     } else {
-      const savedLang = localStorage.getItem('lang') as Language;
+      const savedLang = this.readStorage('lang') as Language;
       if (savedLang && this.availableLangs.includes(savedLang)) {
         this.currentLang.set(savedLang);
       }
@@ -178,8 +256,37 @@ export class TranslationService {
 
     // Guardar en localStorage cuando cambia
     effect(() => {
-      localStorage.setItem('lang', this.currentLang());
+      this.writeStorage('lang', this.currentLang());
     });
+
+    // El Router todavía no tiene la URL durante el arranque, así que además nos
+    // suscribimos a la navegación para mantener el idioma sincronizado con la URL.
+    // Sin esto, entrar directamente en /en mostraba el sitio en español.
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
+      const lang = this.getCurrentLangFromUrl();
+      if (lang) {
+        this.currentLang.set(lang);
+      }
+    });
+  }
+
+  // localStorage no siempre existe (entornos de test / SSR)
+  private readStorage(key: string): string | null {
+    try {
+      return typeof localStorage !== 'undefined' ? localStorage.getItem(key) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private writeStorage(key: string, value: string): void {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(key, value);
+      }
+    } catch {
+      // Ignorar: modo privado / cuota agotada
+    }
   }
 
   getLang(): WritableSignal<Language> {
@@ -196,8 +303,14 @@ export class TranslationService {
   }
 
   getCurrentLangFromUrl(): Language | null {
-    const segments = this.router.url.split('/');
-    const firstSegment = segments[1] as Language;
+    // Se lee del documento y no de router.url: durante la construcción del
+    // servicio el Router aún no ha completado la navegación inicial.
+    const path =
+      typeof document !== 'undefined' && document.location
+        ? document.location.pathname
+        : this.router.url;
+
+    const firstSegment = path.split('/')[1] as Language;
     if (this.availableLangs.includes(firstSegment)) {
       return firstSegment;
     }

@@ -35,14 +35,18 @@ export class LanguageService {
   // ✅ NUEVO: Obtener la ruta del CV según idioma
   getCvPath(): string {
     const lang = this.getLang()();
-    return lang === 'en'
-      ? 'assets/Documents/Isaac Salazar Molina – Resume (English).pdf'
-      : 'assets/Documentos/Isaac Salazar Molina – CV (Español).pdf';
+    const path =
+      lang === 'en'
+        ? 'assets/Documents/Isaac Salazar Molina - Resume.pdf'
+        : 'assets/Documentos/Isaac Salazar Molina - CV.pdf';
+    // encodeURI para que los espacios del nombre no rompan la petición
+    return encodeURI(path);
   }
 
   // ✅ NUEVO: Obtener el nombre del archivo al descargar
   getCvFileName(): string {
-    const lang = this.getLang()();
-    return lang === 'en' ? 'Isaac Salazar Molina – Resume (English).pdf' : 'Isaac Salazar Molina – CV (Español).pdf';
+    return this.getLang()() === 'en'
+      ? 'Isaac Salazar Molina - Resume.pdf'
+      : 'Isaac Salazar Molina - CV.pdf';
   }
 }

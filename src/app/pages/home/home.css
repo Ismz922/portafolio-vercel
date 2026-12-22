@@ -1,13 +1,7 @@
-/* Animación sutil para el badge de disponibilidad */
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
+/* Estilos específicos de la página de inicio.
+   Casi todo el diseño (hero, rejilla, auroras, tarjetas) vive en el
+   design system global: src/styles.css + tailwind.config.js.
+   Aquí solo se añade lo exclusivo de esta página. */
 
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+/* El hero usa min-height, así que en pantallas bajas crece con el
+   contenido en lugar de recortarlo: no hace falta forzar nada. */

@@ -1,23 +1,137 @@
-<footer class="bg-gray-900 text-white py-8 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-gray-400 text-sm">
-                &copy; {{ currentYear }} Isaac Salazar Molina. Todos los derechos reservados.
-            </p>
-            <div class="flex gap-6">
-                <a href="https://github.com/Ismz922" target="_blank" 
-                   class="text-gray-400 hover:text-white transition-colors duration-200">
-                    GitHub
-                </a>
-                <a href="https://linkedin.com/in/isaac-salazar-molina-8b30963b7" target="_blank" 
-                   class="text-gray-400 hover:text-white transition-colors duration-200">
-                    LinkedIn
-                </a>
-                <a href="mailto:isaacsalazarmolina0@gmail.com" 
-                   class="text-gray-400 hover:text-white transition-colors duration-200">
-                    Email
-                </a>
-            </div>
+<footer class="relative border-t border-white/[0.07] bg-ink-900/60">
+  <!-- Línea superior con degradado -->
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-cyan/40 to-transparent"></div>
+
+  <div class="shell py-16">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <!-- ===================== Marca ===================== -->
+      <div class="lg:col-span-2">
+        <a [routerLink]="getRoute('/')" class="group inline-flex items-center gap-3">
+          <span
+            class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-accent-cyan/25 to-accent-violet/25 transition-transform duration-500 group-hover:scale-110"
+          >
+            <span class="font-display text-sm font-bold text-gradient">IS</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-[15px] font-semibold text-white">Isaac Salazar</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-cyan/80">
+              {{ t('nav.fullstack.dev') }}
+            </span>
+          </span>
+        </a>
+
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+          {{ t('footer.tagline') }}
+        </p>
+
+        <div class="mt-6 flex gap-3">
+          <a
+            href="https://github.com/Ismz922"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-cyan/40 hover:text-white"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+          <a
+            href="https://linkedin.com/in/isaac-salazar-molina-8b30963b7"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-violet/50 hover:text-white"
+          >
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a
+            href="mailto:isaacsalazarmolina0@gmail.com"
+            aria-label="Email"
+            class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-mint/50 hover:text-white"
+          >
+            <i class="fas fa-envelope"></i>
+          </a>
         </div>
+      </div>
+
+      <!-- ===================== Navegación ===================== -->
+      <div>
+        <h3 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+          {{ t('footer.navigation') }}
+        </h3>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>
+            <a [routerLink]="getRoute('/')" class="footer-link">{{ t('nav.home') }}</a>
+          </li>
+          <li>
+            <a [routerLink]="getRoute('/projects')" class="footer-link">
+              {{ t('nav.projects') }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="getRoute('/contact')" class="footer-link">{{ t('nav.contact') }}</a>
+          </li>
+          <li>
+            <a [href]="getCvPath()" [download]="getCvFileName()" class="footer-link">
+              {{ t('nav.download.cv') }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ===================== Redes ===================== -->
+      <div>
+        <h3 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+          {{ t('footer.elsewhere') }}
+        </h3>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>
+            <a
+              href="https://github.com/Ismz922"
+              target="_blank"
+              rel="noopener"
+              class="footer-link"
+            >
+              GitHub <i class="fas fa-arrow-up-right-from-square ml-1 text-[9px]"></i>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com/in/isaac-salazar-molina-8b30963b7"
+              target="_blank"
+              rel="noopener"
+              class="footer-link"
+            >
+              LinkedIn <i class="fas fa-arrow-up-right-from-square ml-1 text-[9px]"></i>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:isaacsalazarmolina0@gmail.com" class="footer-link">
+              Email <i class="fas fa-arrow-up-right-from-square ml-1 text-[9px]"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
+
+    <!-- ===================== Barra inferior ===================== -->
+    <div class="divider-gradient mt-14"></div>
+
+    <div class="mt-7 flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <p class="text-xs text-slate-500">
+        © {{ currentYear }} Isaac Salazar Molina. {{ t('footer.rights') }}
+      </p>
+
+      <button
+        (click)="backToTop()"
+        class="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition-colors hover:text-accent-cyan"
+      >
+        {{ t('footer.back') }}
+        <span
+          class="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[0.04] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-accent-cyan/40"
+        >
+          <i class="fas fa-arrow-up text-[10px]"></i>
+        </span>
+      </button>
+    </div>
+  </div>
 </footer>

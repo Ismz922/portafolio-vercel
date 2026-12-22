@@ -1,17 +1,21 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/lenguage.service';
+import { RevealDirective } from '../../directives/reveal';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RevealDirective],
   templateUrl: './projects.html',
   styleUrls: ['./projects.css'],
 })
 export class ProjectsComponent {
   private languageService = inject(LanguageService);
-  
+
+  /** Panel del lightbox: se enfoca al abrir para que Escape y el foco funcionen. */
+  @ViewChild('modalPanel', { static: false }) modalPanel?: ElementRef<HTMLDivElement>;
+
   currentImageIndex: { [key: number]: number } = {};
 
   modalOpen = false;
@@ -120,6 +124,8 @@ export class ProjectsComponent {
       this.modalIndex = imageIndex;
       this.modalImage = project.images[imageIndex];
       document.body.style.overflow = 'hidden';
+      // Enfocar el diálogo para que Escape y la navegación por tab funcionen
+      queueMicrotask(() => this.modalPanel?.nativeElement.focus());
     }
   }
 
@@ -127,6 +133,20 @@ export class ProjectsComponent {
     this.modalOpen = false;
     this.modalProjectId = null;
     document.body.style.overflow = 'auto';
+  }
+
+  /** Escape cierra el lightbox esté o no enfocado el panel (listener global). */
+  @HostListener('document:keydown', ['$event'])
+  onDocumentKeydown(event: KeyboardEvent) {
+    if (!this.modalOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.closeModal();
+    } else if (event.key === 'ArrowRight') {
+      this.modalNext(event);
+    } else if (event.key === 'ArrowLeft') {
+      this.modalPrev(event);
+    }
   }
 
   modalPrev(event: Event) {
@@ -142,12 +162,6 @@ export class ProjectsComponent {
     if (this.modalImages.length > 0) {
       this.modalIndex = (this.modalIndex + 1) % this.modalImages.length;
       this.modalImage = this.modalImages[this.modalIndex];
-    }
-  }
-
-  onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape') {
-      this.closeModal();
     }
   }
 }

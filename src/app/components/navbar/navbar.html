@@ -1,224 +1,228 @@
 <nav
-  class="fixed w-full top-0 z-50 transition-all duration-500"
-  [class]="
+  class="fixed top-0 inset-x-0 z-50 border-b transition-all duration-500"
+  [ngClass]="
     isScrolled
-      ? 'bg-slate-900/90 backdrop-blur-xl shadow-lg border-b border-white/5'
-      : 'bg-slate-900/90 backdrop-blur-xl border-b border-white/5'
+      ? 'bg-ink-950/85 backdrop-blur-xl border-white/[0.07] shadow-navbar'
+      : 'bg-transparent border-transparent'
   "
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-20">
-      <!-- Brand / Logo -->
-      <a [routerLink]="getRoute('/')" class="group flex items-center gap-3">
-        <div
-          class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/25 transition-transform duration-300 group-hover:scale-110"
+  <div class="shell">
+    <div class="flex h-20 items-center justify-between gap-4">
+      <!-- ===================== Marca ===================== -->
+      <a [routerLink]="getRoute('/')" class="group flex shrink-0 items-center gap-3">
+        <span
+          class="grid h-11 w-11 place-items-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-accent-cyan/25 to-accent-violet/25 transition-transform duration-500 group-hover:scale-110 group-hover:border-accent-cyan/40"
         >
-          <span class="text-white font-bold text-sm">IS</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-lg font-bold text-white tracking-tight">Isaac Salazar</span>
-          <span class="text-xs text-blue-400 font-medium tracking-wider">{{
-            t('nav.fullstack.dev')
-          }}</span>
-        </div>
+          <span class="font-display text-sm font-bold tracking-tight text-gradient">IS</span>
+        </span>
+        <span class="hidden flex-col sm:flex">
+          <span class="font-display text-[15px] font-semibold leading-tight text-white">
+            Isaac Salazar
+          </span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-cyan/80">
+            {{ t('nav.fullstack.dev') }}
+          </span>
+        </span>
       </a>
 
-      <!-- Desktop Menu -->
+      <!-- ===================== Menú escritorio ===================== -->
       <div class="hidden lg:flex items-center gap-1">
         <a
           [routerLink]="getRoute('/')"
-          routerLinkActive="text-white bg-white/10"
+          routerLinkActive="is-active"
           [routerLinkActiveOptions]="{ exact: true }"
-          class="nav-link text-gray-300 hover:text-white hover:bg-white/10 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300"
+          class="nav-link"
         >
-          <i class="fas fa-home mr-2 text-blue-400"></i>
+          <i class="fas fa-house text-[11px]"></i>
           <span>{{ t('nav.home') }}</span>
         </a>
 
-        <a
-          [routerLink]="getRoute('/projects')"
-          routerLinkActive="text-white bg-white/10"
-          class="nav-link text-gray-300 hover:text-white hover:bg-white/10 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300"
-        >
-          <i class="fas fa-code mr-2 text-blue-400"></i>
+        <a [routerLink]="getRoute('/projects')" routerLinkActive="is-active" class="nav-link">
+          <i class="fas fa-layer-group text-[11px]"></i>
           <span>{{ t('nav.projects') }}</span>
         </a>
 
-        <a
-          [routerLink]="getRoute('/contact')"
-          routerLinkActive="text-white bg-white/10"
-          class="nav-link text-gray-300 hover:text-white hover:bg-white/10 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300"
-        >
-          <i class="fas fa-envelope mr-2 text-blue-400"></i>
+        <a [routerLink]="getRoute('/contact')" routerLinkActive="is-active" class="nav-link">
+          <i class="fas fa-paper-plane text-[11px]"></i>
           <span>{{ t('nav.contact') }}</span>
         </a>
 
-        <span class="w-px h-8 bg-white/10 mx-3"></span>
+        <span class="mx-3 h-8 w-px bg-white/10"></span>
 
+        <!-- Descargar CV -->
         <a
           [href]="getCvPath()"
           [download]="getCvFileName()"
-          class="relative group overflow-hidden bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 flex items-center gap-2"
+          class="btn-accent mr-1 !px-4 !py-2.5 !text-xs"
         >
-          <i class="fas fa-file-pdf text-white/80"></i>
+          <i class="fas fa-file-arrow-down text-[11px]"></i>
           <span>{{ t('nav.download.cv') }}</span>
-          <span
-            class="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"
-          ></span>
         </a>
 
-        <!-- Selector de Idioma -->
-        <div class="flex items-center gap-1 ml-2">
+        <!-- Selector de idioma -->
+        <div
+          class="flex items-center rounded-lg border border-white/10 bg-white/[0.04] p-0.5"
+          role="group"
+          [attr.aria-label]="t('a11y.language')"
+        >
           <button
             (click)="changeLanguage('es')"
-            [class]="
-              'px-2 py-1 text-xs font-medium rounded transition-colors ' +
-              (currentLang() === 'es'
-                ? 'bg-blue-500 text-white'
-                : 'text-gray-400 hover:text-white hover:bg-white/10')
+            [ngClass]="
+              currentLang() === 'es'
+                ? 'bg-gradient-to-r from-accent-cyan to-accent-violet text-ink-950 shadow-sm'
+                : 'text-slate-400 hover:text-white'
             "
+            class="rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-all duration-300"
           >
             ES
           </button>
           <button
             (click)="changeLanguage('en')"
-            [class]="
-              'px-2 py-1 text-xs font-medium rounded transition-colors ' +
-              (currentLang() === 'en'
-                ? 'bg-blue-500 text-white'
-                : 'text-gray-400 hover:text-white hover:bg-white/10')
+            [ngClass]="
+              currentLang() === 'en'
+                ? 'bg-gradient-to-r from-accent-cyan to-accent-violet text-ink-950 shadow-sm'
+                : 'text-slate-400 hover:text-white'
             "
+            class="rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-all duration-300"
           >
             EN
           </button>
         </div>
 
-        <!-- Redes Sociales -->
-        <div class="flex items-center gap-1 ml-2">
+        <!-- Redes -->
+        <div class="ml-1 flex items-center gap-1">
           <a
             href="https://github.com/Ismz922"
             target="_blank"
-            class="text-gray-400 hover:text-white hover:bg-white/10 p-2.5 rounded-xl transition-all duration-300"
+            rel="noopener"
             aria-label="GitHub"
+            class="rounded-lg p-2.5 text-slate-400 transition-all duration-300 hover:bg-white/10 hover:text-white"
           >
             <i class="fab fa-github text-lg"></i>
           </a>
           <a
             href="https://linkedin.com/in/isaac-salazar-molina-8b30963b7"
             target="_blank"
-            class="text-gray-400 hover:text-white hover:bg-white/10 p-2.5 rounded-xl transition-all duration-300"
+            rel="noopener"
             aria-label="LinkedIn"
+            class="rounded-lg p-2.5 text-slate-400 transition-all duration-300 hover:bg-white/10 hover:text-white"
           >
             <i class="fab fa-linkedin-in text-lg"></i>
           </a>
         </div>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <button
-        (click)="toggleMenu()"
-        class="lg:hidden relative w-12 h-12 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-300"
-        aria-label="Toggle menu"
-      >
-        <div class="w-6 h-5 flex flex-col justify-between items-center">
-          <span
-            class="block w-full h-0.5 bg-current transition-all duration-300"
-            [class]="isMenuOpen ? 'rotate-45 translate-y-2' : ''"
-          ></span>
-          <span
-            class="block w-full h-0.5 bg-current transition-all duration-300"
-            [class]="isMenuOpen ? 'opacity-0' : ''"
-          ></span>
-          <span
-            class="block w-full h-0.5 bg-current transition-all duration-300"
-            [class]="isMenuOpen ? '-rotate-45 -translate-y-2' : ''"
-          ></span>
+      <!-- ===================== Móvil ===================== -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <div
+          class="flex items-center rounded-lg border border-white/10 bg-white/[0.04] p-0.5"
+          role="group"
+          [attr.aria-label]="t('a11y.language')"
+        >
+          <button
+            (click)="changeLanguage('es')"
+            [ngClass]="
+              currentLang() === 'es'
+                ? 'bg-gradient-to-r from-accent-cyan to-accent-violet text-ink-950'
+                : 'text-slate-400'
+            "
+            class="rounded-md px-2.5 py-1 text-[11px] font-bold uppercase transition-all duration-300"
+          >
+            ES
+          </button>
+          <button
+            (click)="changeLanguage('en')"
+            [ngClass]="
+              currentLang() === 'en'
+                ? 'bg-gradient-to-r from-accent-cyan to-accent-violet text-ink-950'
+                : 'text-slate-400'
+            "
+            class="rounded-md px-2.5 py-1 text-[11px] font-bold uppercase transition-all duration-300"
+          >
+            EN
+          </button>
         </div>
-      </button>
+
+        <button
+          (click)="toggleMenu()"
+          class="relative grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition-all duration-300 hover:border-accent-cyan/40"
+          [attr.aria-expanded]="isMenuOpen"
+          [attr.aria-label]="t('a11y.menu')"
+        >
+          <span class="flex h-5 w-5 flex-col justify-between">
+            <span
+              class="block h-0.5 w-full rounded-full bg-current transition-all duration-300"
+              [ngClass]="isMenuOpen ? 'translate-y-[9px] rotate-45' : ''"
+            ></span>
+            <span
+              class="block h-0.5 w-full rounded-full bg-current transition-all duration-300"
+              [ngClass]="isMenuOpen ? 'opacity-0' : ''"
+            ></span>
+            <span
+              class="block h-0.5 w-full rounded-full bg-current transition-all duration-300"
+              [ngClass]="isMenuOpen ? '-translate-y-[9px] -rotate-45' : ''"
+            ></span>
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
+  <!-- ===================== Panel móvil ===================== -->
   <div
-    [class]="
-      'lg:hidden overflow-hidden transition-all duration-500 ease-in-out ' +
-      (isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0')
-    "
+    class="lg:hidden overflow-hidden transition-all duration-500 ease-in-out"
+    [ngClass]="isMenuOpen ? 'max-h-[560px] opacity-100' : 'max-h-0 opacity-0'"
   >
-    <div class="bg-slate-900/95 backdrop-blur-xl border-t border-white/5 px-4 pb-6 pt-4">
-      <a
-        [routerLink]="getRoute('/')"
-        routerLinkActive="text-white bg-white/10"
-        [routerLinkActiveOptions]="{ exact: true }"
-        (click)="closeMenu()"
-        class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
-      >
-        <i class="fas fa-home w-5 text-blue-400"></i>
-        <span class="font-medium">{{ t('nav.home') }}</span>
-      </a>
+    <div class="shell border-t border-white/[0.07] bg-ink-950/95 pb-7 pt-4 backdrop-blur-xl">
+      <div class="flex flex-col gap-1">
+        <a
+          [routerLink]="getRoute('/')"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMenu()"
+          class="mobile-link"
+        >
+          <i class="fas fa-house w-5 text-accent-cyan"></i>
+          <span>{{ t('nav.home') }}</span>
+        </a>
+        <a
+          [routerLink]="getRoute('/projects')"
+          routerLinkActive="is-active"
+          (click)="closeMenu()"
+          class="mobile-link"
+        >
+          <i class="fas fa-layer-group w-5 text-accent-cyan"></i>
+          <span>{{ t('nav.projects') }}</span>
+        </a>
+        <a
+          [routerLink]="getRoute('/contact')"
+          routerLinkActive="is-active"
+          (click)="closeMenu()"
+          class="mobile-link"
+        >
+          <i class="fas fa-paper-plane w-5 text-accent-cyan"></i>
+          <span>{{ t('nav.contact') }}</span>
+        </a>
+      </div>
 
-      <a
-        [routerLink]="getRoute('/projects')"
-        routerLinkActive="text-white bg-white/10"
-        (click)="closeMenu()"
-        class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
-      >
-        <i class="fas fa-code w-5 text-blue-400"></i>
-        <span class="font-medium">{{ t('nav.projects') }}</span>
-      </a>
-
-      <a
-        [routerLink]="getRoute('/contact')"
-        routerLinkActive="text-white bg-white/10"
-        (click)="closeMenu()"
-        class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
-      >
-        <i class="fas fa-envelope w-5 text-blue-400"></i>
-        <span class="font-medium">{{ t('nav.contact') }}</span>
-      </a>
-
-      <div class="my-3 border-t border-white/10"></div>
+      <div class="divider-gradient my-4"></div>
 
       <a
         [href]="getCvPath()"
         [download]="getCvFileName()"
-        class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium transition-all duration-300 shadow-lg shadow-blue-500/25"
+        (click)="closeMenu()"
+        class="btn-accent w-full"
       >
-        <i class="fas fa-file-pdf w-5"></i>
+        <i class="fas fa-file-arrow-down"></i>
         <span>{{ t('nav.download.cv') }}</span>
       </a>
 
-      <!-- Selector de Idioma en móvil -->
-      <div class="flex gap-2 mt-4">
-        <button
-          (click)="changeLanguage('es')"
-          [class]="
-            'flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-300 ' +
-            (currentLang() === 'es'
-              ? 'bg-blue-500 text-white'
-              : 'bg-white/5 text-gray-300 hover:bg-white/10')
-          "
-        >
-          🇪🇸 Español
-        </button>
-        <button
-          (click)="changeLanguage('en')"
-          [class]="
-            'flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-300 ' +
-            (currentLang() === 'en'
-              ? 'bg-blue-500 text-white'
-              : 'bg-white/5 text-gray-300 hover:bg-white/10')
-          "
-        >
-          🇬🇧 English
-        </button>
-      </div>
-
-      <div class="flex gap-2 mt-4">
+      <div class="mt-4 flex gap-3">
         <a
           href="https://github.com/Ismz922"
           target="_blank"
-          class="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white px-4 py-2.5 rounded-xl transition-all duration-300"
+          rel="noopener"
+          class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-accent-cyan/40 hover:text-white"
         >
           <i class="fab fa-github"></i>
           GitHub
@@ -226,7 +230,8 @@
         <a
           href="https://linkedin.com/in/isaac-salazar-molina-8b30963b7"
           target="_blank"
-          class="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white px-4 py-2.5 rounded-xl transition-all duration-300"
+          rel="noopener"
+          class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-accent-violet/50 hover:text-white"
         >
           <i class="fab fa-linkedin-in"></i>
           LinkedIn

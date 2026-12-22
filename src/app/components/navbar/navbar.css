@@ -1,57 +1,79 @@
-/* Transición suave para el navbar */
+/* Transición global del navbar */
 nav {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    backdrop-filter 0.4s ease;
 }
 
-/* Efecto hover en los enlaces */
+/* ============ Enlaces de escritorio ============ */
 .nav-link {
   position: relative;
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(203 213 225); /* slate-300 */
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+/* Indicador activo: píldora de fondo + barra inferior con degradado */
+.nav-link.is-active {
+  color: #fff;
+  background-color: rgb(255 255 255 / 0.1);
 }
 
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: 0;
+  bottom: 0.125rem;
   left: 50%;
   width: 0;
   height: 2px;
-  background: linear-gradient(to right, #3b82f6, #6366f1);
-  transition: all 0.3s ease;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
   transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-link:hover::after,
-.nav-link.router-link-active::after {
-  width: 70%;
+.nav-link.is-active::after {
+  width: 60%;
 }
 
-/* Animación del menú móvil */
-.max-h-0 {
-  max-height: 0;
+/* ============ Enlaces del menú móvil ============ */
+.mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  color: rgb(203 213 225);
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.max-h-\[500px\] {
-  max-height: 500px;
+.mobile-link:hover {
+  color: #fff;
+  background-color: rgb(255 255 255 / 0.06);
+  transform: translateX(4px);
 }
 
-/* Estilo del botón de menú móvil */
-button .block {
-  transform-origin: center;
-}
-
-/* Icono de descarga con efecto brillo */
-.group-hover\:translate-x-0 {
-  transform: translateX(0);
-}
-
-.-translate-x-full {
-  transform: translateX(-100%);
-}
-
-/* Mejora del scrollbar en móvil */
-@media (max-width: 1023px) {
-  .overflow-hidden {
-    overflow: hidden;
-  }
+.mobile-link.is-active {
+  color: #fff;
+  background-color: rgb(255 255 255 / 0.08);
 }

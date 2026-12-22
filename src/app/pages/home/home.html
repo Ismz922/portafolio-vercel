@@ -1,134 +1,326 @@
-<!-- Hero Section -->
-<section
-  class="min-h-[calc(100vh-4rem)] flex items-center bg-gradient-to-br from-slate-50 via-white to-blue-50/30"
->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-    <div class="flex flex-col lg:flex-row items-center justify-between gap-16">
-      <div class="flex-1 space-y-6 lg:pr-8">
-        <div
-          class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium border border-blue-100"
-        >
-          <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-          <span>{{ t('home.available') }}</span>
-        </div>
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="relative overflow-hidden">
+  <!-- Fondos decorativos -->
+  <div class="pointer-events-none absolute inset-0 grid-bg"></div>
+  <div
+    class="pointer-events-none absolute -top-32 left-1/4 h-[30rem] w-[30rem] animate-aurora rounded-full bg-accent-cyan/15 blur-[130px]"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-40 right-1/4 h-[28rem] w-[28rem] animate-aurora rounded-full bg-accent-violet/20 blur-[130px]"
+    style="animation-delay: -9s"
+  ></div>
 
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
-          <span>{{ t('home.hello') }}</span> <br />
-          <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-            Isaac Salazar
+  <div class="shell relative flex min-h-[calc(100vh-5rem)] items-center py-20 lg:py-24">
+    <div class="grid w-full items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
+      <!-- ---------- Columna de texto ---------- -->
+      <div class="reveal">
+        <span
+          class="inline-flex items-center gap-2.5 rounded-full border border-accent-mint/25 bg-accent-mint/10 px-4 py-2 text-xs font-medium text-accent-mint"
+        >
+          <span class="relative flex h-2 w-2">
+            <span
+              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-mint opacity-75"
+            ></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-mint"></span>
           </span>
+          {{ t('home.available') }}
+        </span>
+
+        <h1 class="mt-7 text-4xl font-semibold leading-[1.08] sm:text-5xl xl:text-6xl">
+          <span class="block font-sans text-lg font-normal text-slate-400 sm:text-xl">
+            {{ t('home.hello') }}
+          </span>
+          <span class="text-gradient mt-1 block">Isaac Salazar</span>
         </h1>
 
-        <h2 class="text-xl md:text-2xl text-slate-600 font-light leading-relaxed">
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
           {{ t('home.title') }}
-        </h2>
+        </p>
 
-        <p
-          class="text-base md:text-lg text-slate-600 max-w-2xl leading-relaxed border-l-4 border-blue-500 pl-4"
-        >
+        <p class="mt-6 max-w-xl border-l-2 border-accent-cyan/50 pl-5 text-[15px] leading-relaxed text-slate-400">
           {{ t('home.description') }}
         </p>
 
         <!-- Botones de acción -->
-        <div class="flex flex-wrap gap-4 pt-4">
-          <a
-            [routerLink]="getRoute('/projects')"
-            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-semibold transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 inline-flex items-center gap-2"
-          >
-            <i class="fas fa-code"></i>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a [routerLink]="getRoute('/projects')" class="btn-accent">
+            <i class="fas fa-code text-[11px]"></i>
             <span>{{ t('home.view.projects') }}</span>
           </a>
-          <a
-            [routerLink]="getRoute('/contact')"
-            class="bg-white hover:bg-slate-50 text-slate-700 px-8 py-3.5 rounded-xl font-semibold transition-all duration-300 border-2 border-slate-200 hover:border-blue-400 hover:-translate-y-0.5 inline-flex items-center gap-2"
-          >
-            <i class="fas fa-paper-plane"></i>
+          <a [routerLink]="getRoute('/contact')" class="btn-ghost">
+            <i class="fas fa-paper-plane text-[11px]"></i>
             <span>{{ t('home.contact.me') }}</span>
+          </a>
+          <a
+            href="https://github.com/Ismz922"
+            target="_blank"
+            rel="noopener"
+            class="btn-ghost"
+          >
+            <i class="fab fa-github text-[11px]"></i>
+            <span>{{ t('home.view.github') }}</span>
           </a>
         </div>
 
-        <div class="flex gap-8 pt-6 border-t border-slate-200/60">
-          <div>
-            <span class="text-2xl font-bold text-slate-900">3+</span>
-            <p class="text-sm text-slate-500">{{ t('home.years.study') }}</p>
+        <!-- Estadísticas -->
+        <div class="mt-11 flex max-w-lg divide-x divide-white/10 border-t border-white/10 pt-7">
+          <div class="flex-1 pr-6">
+            <span class="font-display text-3xl font-semibold text-white">3+</span>
+            <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">
+              {{ t('home.years.study') }}
+            </p>
           </div>
-          <div>
-            <span class="text-2xl font-bold text-slate-900">2</span>
-            <p class="text-sm text-slate-500">{{ t('home.projects.done') }}</p>
+          <div class="flex-1 px-6">
+            <span class="font-display text-3xl font-semibold text-white">2</span>
+            <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">
+              {{ t('home.projects.done') }}
+            </p>
           </div>
-          <div>
-            <span class="text-2xl font-bold text-slate-900">5+</span>
-            <p class="text-sm text-slate-500">{{ t('home.technologies.mastered') }}</p>
+          <div class="flex-1 pl-6">
+            <span class="font-display text-3xl font-semibold text-white">5+</span>
+            <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">
+              {{ t('home.technologies.mastered') }}
+            </p>
           </div>
         </div>
       </div>
 
-      <div class="flex-1 flex justify-center lg:justify-end">
-        <div class="relative">
-          <!-- Fondo con blur -->
+      <!-- ---------- Columna visual ---------- -->
+      <div class="relative mx-auto flex w-full max-w-md justify-center lg:justify-end">
+        <div class="relative aspect-square w-[17rem] sm:w-[21rem]">
+          <!-- Halo -->
           <div
-            class="absolute -inset-4 bg-gradient-to-br from-blue-100/50 to-indigo-100/50 rounded-full blur-2xl"
+            class="absolute -inset-10 rounded-full bg-gradient-to-tr from-accent-cyan/25 via-transparent to-accent-violet/30 blur-3xl"
           ></div>
 
-          <!-- Foto de perfil -->
+          <!-- Anillo giratorio -->
           <div
-            class="relative w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl shadow-blue-500/30 ring-4 ring-white/80 bg-gradient-to-br from-blue-600 to-indigo-700"
+            class="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,rgba(34,211,238,0.95),rgba(167,139,250,0.12),rgba(34,211,238,0.05),rgba(167,139,250,0.95),rgba(34,211,238,0.95))] p-px"
           >
+            <div class="h-full w-full rounded-full bg-ink-950"></div>
+          </div>
+
+          <!-- Foto -->
+          <div class="absolute inset-[10px] overflow-hidden rounded-full border border-white/10 bg-ink-800">
             <img
               src="assets/images/picture/fotoPasaporte.png"
-              alt="Isaac Salazar"
-              class="w-full h-full object-cover"
+              [alt]="t('a11y.profile')"
+              class="h-full w-full object-cover"
               onerror="
                 this.style.display = 'none';
                 this.parentElement.innerHTML =
                   '<div class=\'w-full h-full flex items-center justify-center text-8xl\'>👨‍💻</div>';
               "
             />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent"
+            ></div>
           </div>
 
-          <!-- Badge de Angular -->
-          <div
-            class="absolute -bottom-2 -right-2 bg-white rounded-full p-3 shadow-xl border border-slate-100"
+          <!-- Chips flotantes -->
+          <span
+            class="chip animate-float absolute -left-4 top-10 bg-ink-900/90 !text-accent-cyan shadow-card sm:-left-10"
+            style="animation-delay: -1s"
           >
-            <i class="fab fa-angular text-3xl text-red-500"></i>
-          </div>
+            <i class="fab fa-angular"></i> Angular
+          </span>
+          <span
+            class="chip animate-float absolute -right-3 top-1/3 bg-ink-900/90 !text-accent-violet shadow-card sm:-right-8"
+            style="animation-delay: -3s"
+          >
+            <i class="fab fa-laravel"></i> Laravel
+          </span>
+          <span
+            class="chip animate-float absolute -left-2 bottom-16 bg-ink-900/90 !text-amber-300 shadow-card sm:-left-8"
+            style="animation-delay: -5s"
+          >
+            <i class="fab fa-python"></i> Python
+          </span>
+          <span
+            class="chip animate-float absolute -right-2 bottom-8 bg-ink-900/90 !text-accent-mint shadow-card sm:-right-6"
+            style="animation-delay: -7s"
+          >
+            <i class="fas fa-chart-bar"></i> Power BI
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <div class="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
+    <span class="text-[10px] uppercase tracking-[0.25em] text-slate-500">
+      {{ t('home.scroll') }}
+    </span>
+    <span class="h-10 w-px bg-gradient-to-b from-accent-cyan/70 to-transparent"></span>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section class="relative border-t border-white/[0.06] bg-ink-900/40 py-24">
+  <div class="shell">
+    <div class="mx-auto mb-14 max-w-2xl text-center reveal" appReveal>
+      <span class="eyebrow justify-center">{{ t('home.skills.title') }}</span>
+      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl">
+        {{ t('home.skills.subtitle') }}
+      </h2>
+      <p class="mt-4 text-slate-400">{{ t('home.skills.description') }}</p>
+    </div>
+
+    <div class="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
+      <div
+        *ngFor="let skill of skills; let i = index"
+        [appReveal]="i * 60"
+        class="card-glass-hover group reveal flex flex-col items-center gap-3 px-5 py-7"
+      >
+        <span
+          class="grid h-14 w-14 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-2xl text-slate-400 transition-all duration-500 group-hover:border-accent-cyan/40 group-hover:bg-accent-cyan/10 group-hover:text-accent-cyan group-hover:shadow-glow"
+        >
+          <i [class]="skill.icon"></i>
+        </span>
+        <span class="text-sm font-medium text-slate-300 transition-colors group-hover:text-white">
+          {{ skill.name }}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOBRE MÍ
+     ============================================================ -->
+<section class="shell py-24">
+  <div class="grid items-start gap-14 lg:grid-cols-2">
+    <div class="reveal">
+      <span class="eyebrow">{{ t('about.eyebrow') }}</span>
+      <h2 class="mt-5 text-3xl font-semibold leading-tight sm:text-4xl">
+        {{ t('about.title') }}
+      </h2>
+      <p class="mt-6 leading-relaxed text-slate-400">{{ t('about.p1') }}</p>
+      <p class="mt-4 leading-relaxed text-slate-400">{{ t('about.p2') }}</p>
+
+      <a [routerLink]="getRoute('/projects')" class="btn-ghost mt-8">
+        <span>{{ t('home.view.projects') }}</span>
+        <i class="fas fa-arrow-right text-[11px]"></i>
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <div class="card-glass-hover flex items-center gap-4 p-5 reveal">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-cyan/10 text-accent-cyan">
+          <i class="fas fa-location-dot text-lg"></i>
+        </span>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+            {{ t('about.location.label') }}
+          </p>
+          <p class="mt-0.5 font-medium text-white">{{ t('about.location.value') }}</p>
+        </div>
+      </div>
+
+      <div class="card-glass-hover flex items-center gap-4 p-5 reveal">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-violet/10 text-accent-violet">
+          <i class="fas fa-crosshairs text-lg"></i>
+        </span>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+            {{ t('about.focus.label') }}
+          </p>
+          <p class="mt-0.5 font-medium text-white">{{ t('about.focus.value') }}</p>
+        </div>
+      </div>
+
+      <div class="card-glass-hover flex items-center gap-4 p-5 reveal">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-mint/10 text-accent-mint">
+          <i class="fas fa-circle-check text-lg"></i>
+        </span>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+            {{ t('about.status.label') }}
+          </p>
+          <p class="mt-0.5 font-medium text-white">{{ t('about.status.value') }}</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Skills Section -->
-<section class="py-20 bg-white border-t border-slate-100">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="text-sm font-semibold text-blue-600 uppercase tracking-wider">
-        {{ t('home.skills.title') }}
-      </span>
-      <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2 mb-4">
-        {{ t('home.skills.subtitle') }}
-      </h3>
-      <p class="text-slate-500 text-lg">
-        {{ t('home.skills.description') }}
-      </p>
+<!-- ============================================================
+     PROCESO
+     ============================================================ -->
+<section class="relative overflow-hidden border-y border-white/[0.06] bg-ink-900/40 py-24">
+  <div
+    class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-accent-violet/10 blur-[110px]"
+  ></div>
+
+  <div class="shell relative">
+    <div class="mx-auto mb-14 max-w-2xl text-center reveal" appReveal>
+      <span class="eyebrow justify-center">{{ t('process.eyebrow') }}</span>
+      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl">{{ t('process.title') }}</h2>
+      <p class="mt-4 text-slate-400">{{ t('process.description') }}</p>
     </div>
 
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <div
-        *ngFor="let skill of skills"
-        class="group flex flex-col items-center gap-3 bg-slate-50 hover:bg-blue-50 p-6 rounded-2xl transition-all duration-300 border border-slate-100 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100/50 cursor-pointer"
+        *ngFor="let step of process; let i = index"
+        [appReveal]="i * 90"
+        class="card-glass group relative reveal overflow-hidden p-6 transition-all duration-500 hover:border-accent-cyan/30 hover:bg-white/[0.05]"
       >
-        <i
-          [class]="
-            skill.icon +
-            ' text-3xl md:text-4xl text-slate-600 group-hover:text-blue-600 transition-colors duration-300'
-          "
-        ></i>
         <span
-          class="font-medium text-sm md:text-base text-slate-700 group-hover:text-blue-700 transition-colors"
+          class="absolute -right-3 -top-5 font-display text-7xl font-bold text-white/[0.04] transition-all duration-500 group-hover:text-accent-cyan/10"
         >
-          {{ skill.name }}
+          0{{ i + 1 }}
         </span>
+        <span
+          class="relative grid h-11 w-11 place-items-center rounded-lg bg-gradient-to-br from-accent-cyan/20 to-accent-violet/20 text-sm font-bold text-accent-cyan"
+        >
+          0{{ i + 1 }}
+        </span>
+        <h3 class="relative mt-5 text-lg font-semibold">{{ t(step.title) }}</h3>
+        <p class="relative mt-3 text-sm leading-relaxed text-slate-400">
+          {{ t(step.desc) }}
+        </p>
+        <span
+          class="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-accent-cyan to-accent-violet transition-all duration-700 group-hover:w-full"
+        ></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="shell py-24">
+  <div
+    class="card-glass relative overflow-hidden px-7 py-14 text-center sm:px-14 reveal"
+  >
+    <div
+      class="pointer-events-none absolute -left-20 -top-24 h-64 w-64 rounded-full bg-accent-cyan/15 blur-[90px]"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-accent-violet/20 blur-[90px]"
+    ></div>
+
+    <div class="relative">
+      <span class="eyebrow justify-center">{{ t('cta.eyebrow') }}</span>
+      <h2 class="mx-auto mt-5 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">
+        {{ t('cta.title') }}
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-slate-400">{{ t('cta.description') }}</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <a [routerLink]="getRoute('/contact')" class="btn-accent">
+          <i class="fas fa-paper-plane text-[11px]"></i>
+          <span>{{ t('cta.button') }}</span>
+        </a>
+        <a [href]="getCvPath()" [download]="getCvFileName()" class="btn-ghost">
+          <i class="fas fa-file-arrow-down text-[11px]"></i>
+          <span>{{ t('nav.download.cv') }}</span>
+        </a>
       </div>
     </div>
   </div>

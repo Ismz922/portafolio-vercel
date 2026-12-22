@@ -27,3 +27,13 @@ coverage/
 
 # Vercel
 .vercel/
+
+.agents
+
+skills-lock.json
+promopt.md
+
+# Documentación de agentes (local, no se versiona)
+AGENTS.md
+MEMORY.md
+opencode.json
